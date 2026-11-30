@@ -100,7 +100,7 @@ body.locked .scroll-ind{pointer-events:none}  /* sits under the opening (z-index
 
 /* our story */
 .story{background:var(--ivory);padding:clamp(64px,10vw,110px) 20px}
-.story__line{font:italic 300 clamp(1.5rem,4.5vw,2.6rem)/1.2 var(--serif-names);color:var(--gold-d);margin-bottom:clamp(20px,3vw,32px)}
+.story__line{font:italic 300 clamp(2.15rem,6.4vw,3.6rem)/1.24 var(--serif-names);color:var(--gold-d);margin-bottom:clamp(20px,3vw,32px)}
 .story__body{font:400 clamp(.95rem,2.2vw,1.2rem)/1.8 var(--serif-names);color:var(--ink);margin-bottom:1.2em;text-wrap:balance}
 .story__body:last-child{margin-bottom:0}
 
@@ -125,8 +125,8 @@ body.locked .scroll-ind{pointer-events:none}  /* sits under the opening (z-index
 .chapter--wedding{background:linear-gradient(var(--warm),var(--ivory))}
 .chapter__in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:center}
 .chapter--flip .chapter__media{order:2}
-.chapter__day{display:flex;align-items:baseline;gap:.35em;color:var(--gold-d);margin-bottom:10px}
-.chapter__day b,.chapter__day span{font:500 clamp(19px,2.4vw,24px)/1.4 var(--serif-names);letter-spacing:.04em}
+.chapter__day{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em;color:var(--gold-d);margin-bottom:14px}
+.chapter__day b,.chapter__day span{font:500 clamp(40px,7vw,70px)/1.15 var(--serif-names);letter-spacing:.02em}
 .chapter__day span{font-weight:400;font-style:italic}
 .chapter__title{font:400 clamp(28px,4.6vw,42px)/1.2 var(--serif-title);margin-bottom:12px;text-wrap:balance}
 .chapter__when{font:500 clamp(19px,2.4vw,23px)/1.5 var(--serif-names);letter-spacing:.04em;margin-bottom:18px}
