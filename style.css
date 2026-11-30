@@ -110,7 +110,7 @@ body.locked .scroll-ind{pointer-events:none}  /* sits under the opening (z-index
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 36%}
 .person__name{font:400 clamp(32px,5vw,48px)/1.15 var(--serif-names);margin-bottom:14px}
 .person__parents{font:400 clamp(18px,2.4vw,22px)/1.5 var(--serif-names);margin:4px 0 14px}
-.person__place{color:var(--sage)}
+.person__place{color:var(--sage);font-size:clamp(14px,.4vw + 13px,16px)}  /* 1px under the body size */
 .fam__label{font:italic 400 clamp(20px,2.8vw,26px)/1.2 var(--serif-names);color:var(--gold-d);margin-bottom:18px}
 .fam__names{font:400 clamp(26px,3.6vw,38px)/1.25 var(--serif-names);margin-bottom:16px}
 .fam__names i{display:block;font-size:.6em;color:var(--gold-d);line-height:1.5}
