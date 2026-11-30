@@ -72,9 +72,10 @@ section{position:relative;padding:var(--sp) var(--pad)}
 .hero__line{width:clamp(80px,22vw,140px);margin:clamp(10px,2svh,22px) auto}
 .hero__theme{font:italic 400 clamp(15px,4vw,22px)/1.3 var(--serif-names);letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;text-shadow:0 0 14px rgba(255,248,232,.95)}
 .hero__date{margin-top:clamp(6px,1.2svh,12px);font:500 clamp(.7rem,2.6vw,.9rem)/1.4 var(--sans);letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;text-shadow:0 0 12px rgba(255,248,232,.95)}
-.scroll-ind{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:45;width:46px;height:46px;transform:translateX(-50%);display:grid;place-items:center;border:1px solid var(--gold-d);border-radius:50%;background:rgba(255,248,232,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--gold-d);box-shadow:0 4px 16px rgba(58,45,28,.16);transition:background .3s,color .3s,opacity .35s,visibility .35s}
+.scroll-ind{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:45;width:46px;height:46px;transform:translateX(-50%);display:grid;place-items:center;border:1px solid var(--gold-d);border-radius:50%;background:rgba(255,248,232,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--gold-d);box-shadow:0 4px 16px rgba(58,45,28,.16);transition:background .3s,color .3s,opacity .45s ease,visibility .45s}
 .scroll-ind:hover,.scroll-ind:focus-visible{background:var(--gold-d);color:#fff8e8}
-body.locked .scroll-ind,.scroll-ind.is-end{opacity:0 !important;visibility:hidden;pointer-events:none}
+body.locked .scroll-ind{pointer-events:none}  /* sits under the opening (z-index 100), so it is already covered */
+.scroll-ind.is-end{opacity:0 !important;visibility:hidden;pointer-events:none}
 .scroll-ind svg{width:20px;height:20px;animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.scroll-ind svg{animation:none}}
@@ -117,21 +118,23 @@ body.locked .scroll-ind,.scroll-ind.is-end{opacity:0 !important;visibility:hidde
 /* events */
 .events{background:linear-gradient(var(--ivory),var(--cream))}
 .events__head{padding:var(--sp) var(--pad) clamp(24px,4vw,48px)}
-.events__lede{font:italic 400 clamp(19px,2.6vw,24px) var(--serif-names);color:#5a615c}
+.events__lede{font:italic 700 clamp(24px,3.6vw,34px)/1.35 var(--serif-names);color:#5a615c}
 .chapter{padding:clamp(56px,9vw,112px) var(--pad);position:relative}
 .chapter--engage{background:linear-gradient(var(--cream),#f4ecdb)}
 .chapter--chantham{background:linear-gradient(#f4ecdb,var(--warm))}
 .chapter--wedding{background:linear-gradient(var(--warm),var(--ivory))}
 .chapter__in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:center}
 .chapter--flip .chapter__media{order:2}
-.chapter__day{display:flex;align-items:baseline;gap:.5em;color:var(--gold-d);margin-bottom:6px}
-.chapter__day b{font:300 clamp(72px,12vw,120px)/.85 var(--serif-names)}
-.chapter__day span{font:italic 400 clamp(18px,2.4vw,24px) var(--serif-names)}
+.chapter__day{display:flex;align-items:baseline;gap:.35em;color:var(--gold-d);margin-bottom:10px}
+.chapter__day b,.chapter__day span{font:500 clamp(19px,2.4vw,24px)/1.4 var(--serif-names);letter-spacing:.04em}
+.chapter__day span{font-weight:400;font-style:italic}
 .chapter__title{font:400 clamp(28px,4.6vw,42px)/1.2 var(--serif-title);margin-bottom:12px;text-wrap:balance}
 .chapter__when{font:500 clamp(19px,2.4vw,23px)/1.5 var(--serif-names);letter-spacing:.04em;margin-bottom:18px}
 .chapter__desc{font:italic 400 clamp(19px,2.5vw,24px)/1.55 var(--serif-names);margin-bottom:14px;max-width:30em}
-.chapter__extra{margin-bottom:26px;color:#5a615c}
+.chapter__extra{font:500 clamp(18px,2.2vw,22px)/1.45 var(--sans);margin-bottom:26px;color:#5a615c}
 .chapter__desc:last-of-type{margin-bottom:28px}
+.chapter__place{margin:0 0 22px;width:min(100%,210px);aspect-ratio:3/4;overflow:hidden;border-radius:999px 999px 8px 8px;outline:1px solid rgba(168,143,92,.55);outline-offset:8px;background:#e9dfc8}
+.chapter__place img{width:100%;height:100%;object-fit:cover}
 .frame{position:relative;overflow:hidden;width:100%;margin-inline:auto;background:#e9dfc8;outline:1px solid rgba(168,143,92,.55);outline-offset:10px}
 .frame video,.frame img{width:100%;height:100%;object-fit:cover}
 .frame--arch{aspect-ratio:3/5;max-width:360px;border-radius:999px 999px 8px 8px}
@@ -159,16 +162,6 @@ body.locked .scroll-ind,.scroll-ind.is-end{opacity:0 !important;visibility:hidde
 .countdown b{display:block;font:400 clamp(28px,7vw,44px)/1 var(--serif-names);font-variant-numeric:tabular-nums}
 .countdown span{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#5a615c}
 
-/* venues: open columns, no boxes */
-.venues__photos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,64px);max-width:760px;margin:clamp(28px,5vw,48px) auto 0}
-.vphoto{margin:0;aspect-ratio:3/4;overflow:hidden;border-radius:999px 999px 8px 8px;outline:1px solid rgba(168,143,92,.55);outline-offset:8px;background:#e9dfc8}
-.vphoto img{width:100%;height:100%;object-fit:cover}
-.venues__grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(44px,6vw,72px)}
-.vcard{padding:12px clamp(16px,3vw,36px);display:flex;flex-direction:column;align-items:center;gap:12px}
-.vcard+.vcard{border-left:1px solid rgba(168,143,92,.45)}
-.vcard h3{font:400 clamp(21px,2.4vw,27px)/1.25 var(--serif-title)}
-.vcard p{font:400 19px/1.5 var(--serif-names);color:var(--gold-d);margin-bottom:10px}
-.vcard__map{width:100%;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.12);margin:4px 0}
 
 /* rsvp */
 .form{text-align:left;display:grid;gap:22px;margin-top:20px}
@@ -210,9 +203,8 @@ textarea{resize:vertical}
   .chapter--flip .chapter__media{order:0}
   .chapter__day{justify-content:center}
   .chapter__desc{margin-inline:auto}
+  .chapter__place{margin-inline:auto}
   .frame{outline-offset:8px}
-  .venues__grid{grid-template-columns:1fr;gap:18px}
-  .vcard+.vcard{border-left:0;border-top:1px solid rgba(168,143,92,.45);padding-top:30px}
   .final__actions .btn{flex:1 1 200px}
 }
 @media (max-width:380px){

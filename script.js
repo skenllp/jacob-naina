@@ -25,13 +25,14 @@
   const body = document.body, main = $('#main') || $('main');
   const opening = $('#opening'), ov = $('#openingVideo'), overlay = $('#openingOverlay');
   let openingDone = false, started = false, timers = [];
+  let refreshScrollInd = () => {};   // set by the floating scroll button below
 
   /* ---------- HERO: split names into letters, set hidden start state ---------- */
   $$('[data-split]').forEach(el => {
     const txt = el.textContent; el.textContent = '';
     [...txt].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; el.appendChild(s); });
   });
-  const heroHidden = '.hero__grace,.hero__amp,.hero__theme,.hero__date,.scroll-ind,.ch';
+  const heroHidden = '.hero__grace,.hero__amp,.hero__theme,.hero__date,.ch';
   function resetHero() {
     if (!animate) return;
     gsap.set(heroHidden, { opacity: 0, y: 26 });
@@ -48,8 +49,7 @@
       .to('.hn:last-of-type .ch', { opacity: 1, y: 0, duration: 1.1, stagger: 0.06 }, 1.1)
       .to('.hero__line', { scaleX: 1, duration: 1.2, ease: 'power2.inOut' }, 1.9)
       .to('.hero__theme', { opacity: 1, y: 0, duration: 1 }, 2.1)
-      .to('.hero__date', { opacity: 1, y: 0, duration: 1 }, 2.35)
-      .to('.scroll-ind', { opacity: 1, y: 0, duration: 1 }, 2.9);
+      .to('.hero__date', { opacity: 1, y: 0, duration: 1 }, 2.35);
   }
   resetHero();
   if (main) main.inert = true; // keyboard focus stays on the opening until it ends
@@ -66,6 +66,7 @@
       if (main) { main.inert = false; main.focus({ preventScroll: true }); }
       try { ov.pause(); } catch (_) {}
       if (hasST) ScrollTrigger.refresh();
+      refreshScrollInd();   // body was height-locked until now, so re-measure the page end
     };
     // Hero sits beneath the opening: names begin rising while the doors dissolve, so there is never a blank or black frame.
     playHero(animate ? 0.35 : 0);
@@ -292,17 +293,23 @@
   /* ---------- FLOATING SCROLL BUTTON (all sections) ---------- */
   const scrollBtn = $('#scrollBtn');
   if (scrollBtn) {
-    const sections = $$('#verse, #story, #couple, #moments, #celebrations, #save-the-date, #venues, #rsvp, #final');
+    const sections = $$('#verse, #story, #couple, #moments, #celebrations, #save-the-date, #rsvp, #final');
     const updateScrollBtn = () => {
+      // While the opening is up the body is clipped to one screen, so the page would
+      // measure as "ended" and the arrow would hide until the first scroll. Stay shown.
+      if (body.classList.contains('locked')) { scrollBtn.classList.remove('is-end'); return; }
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 160;
       scrollBtn.classList.toggle('is-end', atEnd);
     };
+    refreshScrollInd = updateScrollBtn;
     scrollBtn.addEventListener('click', e => {
       e.preventDefault();
       const next = sections.find(s => s.getBoundingClientRect().top > 40);
       if (next) next.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
     });
     window.addEventListener('scroll', updateScrollBtn, { passive: true });
+    window.addEventListener('resize', updateScrollBtn, { passive: true });
+    window.addEventListener('load', updateScrollBtn);
     updateScrollBtn();
   }
 
