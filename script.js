@@ -206,9 +206,11 @@
     if (attVal() === 'Yes') {
       const g = Number(F.guests.value);
       if (!Number.isInteger(g) || g < 1 || g > 10) { setErr('guests', 'Enter a whole number from 1 to 10.'); bad.push(F.guests); }
-      if (!F.events().some(c => c.checked)) { setErr('events', 'Select at least one event.'); bad.push(F.events()[0]); }
+      const evs = F.events();
+      if (evs.length && !evs.some(c => c.checked)) { setErr('events', 'Select at least one event.'); bad.push(evs[0]); }
     }
-    if (bad.length) bad[0].focus();
+    const first = bad.find(Boolean);
+    if (first) first.focus();
     return bad.length === 0;
   }
 
@@ -238,7 +240,7 @@
       name: F.name.value.trim(), attendance: attVal(),
       guests: yes ? Number(F.guests.value) : 0,
       events: yes ? F.events().filter(c => c.checked).map(c => c.value) : [],
-      message: F.wishes.value.trim(), submittedAt: new Date().toISOString()
+      message: F.wishes ? F.wishes.value.trim() : '', submittedAt: new Date().toISOString()
     };
     submitting = true; F.btn.disabled = true; F.btn.textContent = 'Sending…'; F.form.setAttribute('aria-busy', 'true');
     try {
