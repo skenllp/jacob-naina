@@ -289,6 +289,23 @@
   });
   $('#toTop').addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
 
+  /* ---------- FLOATING SCROLL BUTTON (all sections) ---------- */
+  const scrollBtn = $('#scrollBtn');
+  if (scrollBtn) {
+    const sections = $$('#verse, #story, #couple, #moments, #celebrations, #save-the-date, #venues, #rsvp, #final');
+    const updateScrollBtn = () => {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 160;
+      scrollBtn.classList.toggle('is-end', atEnd);
+    };
+    scrollBtn.addEventListener('click', e => {
+      e.preventDefault();
+      const next = sections.find(s => s.getBoundingClientRect().top > 40);
+      if (next) next.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    });
+    window.addEventListener('scroll', updateScrollBtn, { passive: true });
+    updateScrollBtn();
+  }
+
   /* ---------- MUSIC ----------
      Handled by the inline block in index.html, which owns #bgMusic and #musicBtn.
      It is hardcoded there so the song still works if this file fails to load, and so its
