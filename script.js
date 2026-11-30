@@ -9,7 +9,7 @@
     PROVISIONAL_DURATION_MIN: 120,
     EVENTS: [
       { title: 'Wedding Ceremony: Jacob & Naina', start: '2026-12-26T15:00:00+05:30', note: 'Immaculate Conception Church, Pullichira, Kollam.', map: '' },
-      { title: 'Reception: Jacob & Naina', start: '2026-12-26T18:00:00+05:30', note: 'The Leela Ashtamudi, A Raviz Hotel, Kollam.', map: 'https://maps.app.goo.gl/6YYtG6sMEzntYD457?g_st=aw' }
+      { title: 'Reception: Jacob & Naina', start: '2026-12-26T17:30:00+05:30', note: 'The Leela Ashtamudi, A Raviz Hotel, Kollam.', map: 'https://maps.app.goo.gl/6YYtG6sMEzntYD457?g_st=aw' }
     ],
     SHARE: { title: 'Jacob & Naina | Wedding Invitation', text: 'You are invited to the wedding of Jacob & Naina on 26 December 2026 at Kollam, Kerala.' }
   };
